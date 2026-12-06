@@ -2,7 +2,7 @@ SOURCE_FILES = $(shell find src/ -name '*.c') $(shell find src/ -name '*.h')
 TARGET = locksmith
 
 CC     = cc
-CFLAGS = -std=c99 -Werror -Wall -Wextra -lsodium
+CFLAGS = -Werror -Wall -Wextra -lsodium
 
 all: build
 

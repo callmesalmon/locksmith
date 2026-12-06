@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "colors.h"
 #include "commons.h"
@@ -31,18 +32,22 @@
 int main(int argc, char **argv) {
     int save_backups_flag = 0;
 
-    for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) {
-            printf(LOCKSMITH_HELP_MESSAGE);
-            return 0;
+    int flag;
+
+    while ((flag = getopt(argc, argv, "hs")) != -1) {
+        switch (flag) {
+            case 'h':
+                printf(LOCKSMITH_HELP_MESSAGE);
+                return 0;
+            case 's':
+                save_backups_flag = 1;
+                break;
+            case '?':
+                printf("Usage:\n"
+                        "locksmith [-h -s]\n");
+                return 0;
         }
-        if (!strcmp(argv[i], "--save-backups") || !strcmp(argv[i], "-s")) {
-            save_backups_flag = 1;
-        }
-        else {
-            cli_warn("'%s' is not a valid flag! Skipping...\n", argv[i]);
-        }
-    }
+    } 
 
     safe_srand();
 
