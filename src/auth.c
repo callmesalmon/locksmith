@@ -11,16 +11,15 @@ static MasterPassword mpa;
 /**** Lower level creation/verification functions ****/
 
 int master_password_correct(MasterPassword master_pass) {
-    unsigned char password_hash[MAX_HASH_LEN];
-    hash_password(master_pass.password, password_hash);
-
     if (!strcmp(master_pass.password, "")) {
         return 0;
     }
 
-    for (int i = 0; master_pass.hash[i] != '\0'; i++) {
-        if (password_hash[i] != master_pass.hash[i])
-            return 0;
+    if (crypto_pwhash_str_verify(
+            master_pass.hash,
+            master_pass.password,
+            (unsigned long long) strlen(master_pass.password)) != 0) {
+        return 0;
     }
 
     return 1;
@@ -30,9 +29,14 @@ int create_master_password(char master_password[MAX_STRING_LEN], char master_pas
     if (strcmp(master_password, master_password_retype) != 0)
         return -1;
 
-    unsigned char master_password_hash[MAX_HASH_LEN];
+    char master_password_hash[MAX_HASH_LEN];
 
-    hash_password(master_password, master_password_hash);
+    if (crypto_pwhash_str(master_password_hash,
+                          master_password, (unsigned long long) strlen(master_password),
+                          crypto_pwhash_OPSLIMIT_INTERACTIVE,
+                          crypto_pwhash_MEMLIMIT_INTERACTIVE) != 0) {
+        return -1;
+    }
 
     mpa.fptr = fopen(LOCKSMITH_MASTER_PASSW_FILE, "wb");
     fwrite(master_password_hash, 1, MAX_HASH_LEN, mpa.fptr);

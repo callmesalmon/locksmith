@@ -111,19 +111,3 @@ int create_key(const char *key_file)  {
 
     return 0;
 }
-
-int hash_password(char *password, unsigned char *hash) {
-    unsigned int hash_val = 0;
-    int i = 0;
-    while (password[i] != '\0') {
-        hash_val += password[i];
-        hash_val = (hash_val << 3) | (hash_val >> (32 - 3));
-        i++;
-    }
-
-    for (i = 0; i < (int)sizeof(unsigned int); i++) {
-        hash[i] = (hash_val >> (i * 8)) & 0xFF;
-    }
-
-    return 0;
-}

@@ -6,7 +6,7 @@
 
 typedef struct {
     char            password[MAX_STRING_LEN];
-    unsigned char   hash[MAX_HASH_LEN];
+    char            hash[MAX_HASH_LEN];
     FILE*           fptr;
 } MasterPassword;
 
