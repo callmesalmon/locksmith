@@ -31,10 +31,11 @@ int create_master_password(char master_password[MAX_STRING_LEN], char master_pas
 
     char master_password_hash[MAX_HASH_LEN];
 
-    if (crypto_pwhash_str(master_password_hash,
-                          master_password, (unsigned long long) strlen(master_password),
-                          crypto_pwhash_OPSLIMIT_INTERACTIVE,
-                          crypto_pwhash_MEMLIMIT_INTERACTIVE) != 0) {
+    if (crypto_pwhash_str(
+            master_password_hash,
+            master_password, (unsigned long long) strlen(master_password),
+            crypto_pwhash_OPSLIMIT_INTERACTIVE,
+            crypto_pwhash_MEMLIMIT_INTERACTIVE) != 0) {
         return -1;
     }
 
